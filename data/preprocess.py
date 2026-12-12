@@ -4,21 +4,22 @@ import pandas as pd
 import numpy as py
 import matplotlib.pyplot as plt
 import kagglehub
-from kagglehub import KaggleDatasetAdapter
+from pathlib import Path
 
-""" Load the dataset
-"""
-file_path = ""
+# Download the dataset from Kaggle
+dataset_dir = Path(kagglehub.dataset_download("afrniomelo/3w-dataset"))
+print("Downloaded to:", dataset_dir)
 
-# Load the latest version
-df = kagglehub.load_dataset(
-  KaggleDatasetAdapter.PANDAS,
-  "afrniomelo/3w-dataset",
-  file_path,
-  # Provide any additional arguments like 
-  # sql_query or pandas_kwargs. See the 
-  # documenation for more information:
-  # https://github.com/Kaggle/kagglehub/blob/main/README.md#kaggledatasetadapterpandas
+# Find all data files
+files = sorted(
+    p for p in dataset_dir.rglob("*")
+    if p.is_file() and p.suffix in {".parquet", ".csv"}
 )
+print(f"{len(files)} data files found")
+for f in files[:10]:
+    print(" ", f.relative_to(dataset_dir))
 
-print("First 5 records:", df.head())
+# Load the first data file into a DataFrame
+first = files[0]
+df = pd.read_parquet(first)
+print(df.head(10))
