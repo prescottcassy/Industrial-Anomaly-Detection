@@ -20,6 +20,9 @@ for f in files[:10]:
     print(" ", f.relative_to(dataset_dir))
 
 # Load the first data file into a DataFrame
+pd.set_option('display.max_columns', None)
+pd.set_option('display.width', None)
+pd.set_option('display.max_colwidth', None)
 first = files[0]
 df = pd.read_parquet(first)
 print(df.head(10))
