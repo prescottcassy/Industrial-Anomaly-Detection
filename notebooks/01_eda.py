@@ -1,7 +1,10 @@
 from pathlib import Path
+import sys
 import pandas as pd
-from preprocess
-from preprocess import dataset_dir
+import preprocess
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 
 files = list(Path(preprocess.dataset_dir).rglob("*.parquet"))
 inv = pd.DataFrame({
